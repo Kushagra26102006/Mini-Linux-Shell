@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Linux Shell | High-Performance C Shell</title>
+    <meta name="description" content="A powerful, lightweight, and modern Linux shell built in C. Experience the terminal like never before.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <span>&gt;_</span> Mini Linux Shell
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#demo">Live Demo</a></li>
+            <li><a href="https://github.com" target="_blank" class="nav-github">View on GitHub</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <h1 class="glitch" data-text="Mini Linux Shell">Mini Linux Shell</h1>
+                    <p class="subtitle">A high-performance command-line interpreter built in C</p>
+                    <div class="hero-buttons">
+                        <a href="#about" class="btn btn-primary">Get Started</a>
+                        <a href="https://github.com" class="btn btn-secondary">Documentation</a>
+                    </div>
+                </div>
+                <div class="hero-terminal">
+                    <div class="terminal-header-main">
+                        <div class="dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="title">bash — 80x24</div>
+                    </div>
+                    <div class="terminal-content-hero">
+                        <div id="hero-terminal-output">
+                            <div><span class="prompt">user@antigravity:~$</span> <span id="typing-text"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2>$ man mini-shell</h2>
+                    <p>Understanding the architecture behind the CLI</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-card">
+                        <h3>What is a Shell?</h3>
+                        <p>A Linux shell is a command-line interpreter that acts as the primary interface between the user and the operating system kernel. It translates human-readable commands into system calls the hardware can execute.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <h3>Project Motivation</h3>
+                        <p>This project was built to master C programming and grasp the intricacies of POSIX systems. It demonstrates process management, signal handling, and stream redirection in a Linux environment.</p>
+                    </div>
+
+                    <div class="about-card full-width syscall-box">
+                        <h3>Under the Hood: System Calls</h3>
+                        <p>The core of this shell relies on three fundamental POSIX system calls to manage processes:</p>
+                        <ul class="syscall-list">
+                            <li><code>fork()</code> — Spawns a new child process to run the command independently.</li>
+                            <li><code>execvp()</code> — Replaces the child process memory with the target executable.</li>
+                            <li><code>wait()</code> — Ensures the shell parent process waits for the command to finish.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section id="tech-stack" class="tech-stack">
+            <div class="section-container">
+                <h2 class="section-title">Development Stack</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                        </div>
+                        <h3>C Language</h3>
+                        <p>Leveraging direct memory management and procedural efficiency for the shell's core engine.</p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="2" ry="2"/><path d="M7 11V7h4v4"/><path d="M17 11V7h-4v4"/><path d="M7 13v4h4v-4"/><path d="M17 13v4h-4v-4"/></svg>
+                        </div>
+                        <h3>POSIX Syscalls</h3>
+                        <p>Utilizing <code>fork()</code>, <code>execvp()</code>, and <code>waitpid()</code> for robust process orchestration.</p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="m16 8-4 4-4-4"/><path d="M18 20V12h-2v8"/><path d="M8 20V12h-2v8"/><path d="M22 20H2"/></svg>
+                        </div>
+                        <h3>GCC Compiler</h3>
+                        <p>Optimized with <code>-O3</code> flags to ensure the fastest execution and zero-latency shell response.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works">
+            <div class="section-container">
+                <h2 class="section-title">Command Execution Lifecycle</h2>
+                <div class="timeline">
+                    <div class="timeline-track"></div>
+                    
+                    <div class="timeline-step">
+                        <div class="step-content">
+                            <div class="step-header">
+                                <span class="step-number">01</span>
+                                <h3>User Entry</h3>
+                            </div>
+                            <p>The shell displays a prompt and waits for the user to enter a command string via <code>stdin</code>.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="step-content">
+                            <div class="step-header">
+                                <span class="step-number">02</span>
+                                <h3>Input Parsing</h3>
+                            </div>
+                            <p>The input string is tokenized using <code>strtok()</code> to separate the command from its arguments and identify operators like <code>|</code> or <code>&</code>.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="step-content">
+                            <div class="step-header">
+                                <span class="step-number">03</span>
+                                <h3>Process Spawning</h3>
+                            </div>
+                            <p>The shell calls <code>fork()</code>, creating a new child process that inherits the environment but runs independently from the parent shell.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="step-content">
+                            <div class="step-header">
+                                <span class="step-number">04</span>
+                                <h3>Execution</h3>
+                            </div>
+                            <p>In the child process, <code>execvp()</code> is called to replace the current process image with the target command binary (e.g., <code>/bin/ls</code>).</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="step-content">
+                            <div class="step-header">
+                                <span class="step-number">05</span>
+                                <h3>Result & Cleanup</h3>
+                            </div>
+                            <p>Command output is streamed to <code>stdout</code>. The parent shell uses <code>wait()</code> to catch the exit status before returning to the prompt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementation Section (Code Snippet) -->
+        <section id="implementation" class="code-section">
+            <div class="section-container">
+                <h2 class="section-title">Technical Deep Dive</h2>
+                <p class="section-subtitle">Core execution logic implemented in C</p>
+                <div class="terminal-window code-window">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="terminal-title">shell.c</div>
+                        <button class="copy-btn" id="copy-code">
+                            <svg class="copy-icon" viewBox="0 0 24 24" width="18" height="18">
+                                <path d="M16 1H4C2.9 1 2 1.9 2 3V17H4V3H16V1ZM19 5H8C6.9 5 6 5.9 6 7V21C6 22.1 6.9 23 8 23H19C20.1 23 21 22.1 21 21V7C21 5.9 20.1 5 19 5ZM19 21H8V7H19V21Z" fill="currentColor"/>
+                            </svg>
+                            <span>Copy Code</span>
+                        </button>
+                    </div>
+                    <div class="terminal-body scrollable-body">
+                        <pre id="c-code"><code><span class="hl-comment">// Minimal Shell Core Logic</span>
+<span class="hl-preproc">#include</span> <span class="hl-string">&lt;stdio.h&gt;</span>
+<span class="hl-preproc">#include</span> <span class="hl-string">&lt;unistd.h&gt;</span>
+<span class="hl-preproc">#include</span> <span class="hl-string">&lt;sys/wait.h&gt;</span>
+
+<span class="hl-type">int</span> <span class="hl-func">main</span>() {
+    <span class="hl-type">pid_t</span> pid = <span class="hl-func">fork</span>();
+
+    <span class="hl-keyword">if</span> (pid &lt; <span class="hl-number">0</span>) {
+        <span class="hl-func">perror</span>(<span class="hl-string">"fork failed"</span>);
+        <span class="hl-keyword">return</span> <span class="hl-number">1</span>;
+    } <span class="hl-keyword">else if</span> (pid == <span class="hl-number">0</span>) {
+        <span class="hl-comment">// Child Process executing 'ls -l'</span>
+        <span class="hl-type">char</span> *args[] = {<span class="hl-string">"ls"</span>, <span class="hl-string">"-l"</span>, <span class="hl-constant">NULL</span>};
+        <span class="hl-func">execvp</span>(args[<span class="hl-number">0</span>], args);
+    } <span class="hl-keyword">else</span> {
+        <span class="hl-comment">// Parent Process waits for completion</span>
+        <span class="hl-func">wait</span>(<span class="hl-constant">NULL</span>);
+        <span class="hl-func">printf</span>(<span class="hl-string">"Child process finished\n"</span>);
+    }
+    <span class="hl-keyword">return</span> <span class="hl-number">0</span>;
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Capabilities -->
+        <section id="features" class="features">
+            <div class="section-container">
+                <h2 class="section-title">Technical Capabilities</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-code">&gt;_</div>
+                        <h3>Command Execution</h3>
+                        <p>Native support for core utilities like <code>ls</code>, <code>pwd</code>, and <code>cd</code>, with accurate environment tracking.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-code">&amp;</div>
+                        <h3>Background Jobs</h3>
+                        <p>Non-blocking execution using the <code>&amp;</code> operator, allowing multiple processes to run concurrently.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-code">|</div>
+                        <h3>Piping System</h3>
+                        <p>Advanced inter-process communication allowing the output of one command to flow into another via <code>|</code>.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-code">&gt;</div>
+                        <h3>I/O Redirection</h3>
+                        <p>Full support for <code>&gt;</code> and <code>&lt;</code> operators to redirect standard streams to and from external files.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon-code">!</div>
+                        <h3>Error Handling</h3>
+                        <p>Robust detection and reporting for invalid syntax, missing binaries, and system-level execution failures.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo Section -->
+        <section id="demo" class="demo">
+            <div class="section-container">
+                <div class="demo-info">
+                    <h2>Interactive Simulation</h2>
+                    <p>Experience the power of Mini Linux Shell directly in your browser. Type 'help' to see available commands.</p>
+                </div>
+                
+                <div class="terminal-window demo-window">
+                    <div class="terminal-header">
+                        <div class="window-controls">
+                            <span class="control close"></span>
+                            <span class="control min"></span>
+                            <span class="control max"></span>
+                        </div>
+                        <div class="terminal-title">mls_demo_instance --live</div>
+                    </div>
+                    <div class="terminal-content" id="interactive-terminal">
+                        <div class="demo-welcome">
+                            Mini Linux Shell v1.0.1 (Experimental Web Build)<br>
+                            Type 'help' for a list of supported commands.<br><br>
+                        </div>
+                        <div id="history"></div>
+                        <div class="input-line">
+                            <span class="t-prompt">guest@mls:~$</span>
+                            <div class="input-wrapper">
+                                <input type="text" id="terminal-input" autofocus autocomplete="off" spellcheck="false" aria-label="Terminal Input">
+                                <span id="current-input-text"></span><span class="cursor"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Mini Linux Shell</h3>
+                    <p>Built with passion by <span class="highlight">Kushagra</span></p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://github.com/#" target="_blank" class="github-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.2-.3 2.4 0 3.5-.73 1.02-1.08 2.25-1 3.5 0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-4.51-2-7-2"/></svg>
+                        GitHub Project
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Mini Linux Shell. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
